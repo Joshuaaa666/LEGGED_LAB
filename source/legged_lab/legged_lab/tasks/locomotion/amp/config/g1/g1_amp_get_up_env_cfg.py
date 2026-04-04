@@ -42,25 +42,9 @@ ANIMATION_TERM_NAME = "animation"
 AMP_NUM_STEPS = 4
 
 class RobotAsset:
-    waist_yaw_joint = "waist_yaw_joint"
-    hip_yaw_joints = ["left_hip_yaw_joint", "right_hip_yaw_joint"]
-    hip_roll_joints = ["left_hip_roll_joint", "right_hip_roll_joint"]
-    shoulder_roll_joints = ["left_shoulder_roll_joint", "right_shoulder_roll_joint"]
-    knee_joints = ["left_knee_joints", "right_knee_joints"]
-
     base_name = 'torso_link'
-    left_knee_link = "left_knee_link"
-    right_knee_link = "right_knee_link"
-    knee_links= [left_knee_link, right_knee_link]
-    left_foot_link = "left_ankle_pitch_link"
-    right_foot_link = "right_ankle_pitch_link"
-    ankle_pitch_links= [left_foot_link, right_foot_link]
-    ankle_roll_links = ["left_ankle_roll_link", "right_ankle_roll_link"]
 
-    target_base_height_phase1 = 0.45
-    target_base_height_phase2 = 0.45
     target_base_height_phase3 = 0.65
-    foot_displacement_sigma = -2.0
 
     base_height_target = 0.75
 
