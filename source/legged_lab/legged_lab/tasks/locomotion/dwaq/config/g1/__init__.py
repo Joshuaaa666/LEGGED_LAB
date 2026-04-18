@@ -4,7 +4,7 @@ from . import agents
 
 
 gym.register(
-    id="LeggedLab-Isaac-DWAQ-Flat-Unitree-G1-v0",
+    id="LeggedLab-Isaac-DWAQ-Unitree-G1-v0",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,
     kwargs={
@@ -14,7 +14,7 @@ gym.register(
 )
 
 gym.register(
-    id="LeggedLab-Isaac-DWAQ-Flat-Unitree-G1-Play-v0",
+    id="LeggedLab-Isaac-DWAQ-Unitree-G1-Play-v0",
     entry_point="isaaclab.envs:ManagerBasedRLEnv",
     disable_env_checker=True,
     kwargs={
