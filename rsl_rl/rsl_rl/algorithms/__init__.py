@@ -9,5 +9,6 @@ from .distillation import Distillation
 from .dwaq_ppo import DWAQPPO
 from .ppo import PPO
 from .ppo_amp import PPOAMP
+from .ppo_ts_depth import PPO_TSDepth
 
-__all__ = ["PPO", "DWAQPPO", "Distillation", "PPOAMP"]
+__all__ = ["PPO", "DWAQPPO", "PPO_TSDepth", "Distillation", "PPOAMP"]

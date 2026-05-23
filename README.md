@@ -268,3 +268,4 @@ We would like to express our gratitude to the following open-source projects:
 - [**AMP_for_hardware**](https://github.com/Alescontrela/AMP_for_hardware) - Inspiration for AMP implementation.
 - [**GMR**](https://github.com/YanjieZe/GMR) - Excellent motion retargeting library.
 - [**MimicKit**](https://github.com/xbpeng/MimicKit) - Reference for imitation learning.
+- [**LeggedGym-Ex**](https://github.com/lupinjia/LeggedGym-Ex) - Reference for the TS-Depth teacher-student depth locomotion implementation.

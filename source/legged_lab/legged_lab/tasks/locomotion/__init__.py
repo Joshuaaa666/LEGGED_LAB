@@ -2,3 +2,4 @@
 
 from .velocity import *  # noqa
 from .dwaq import *  # noqa
+from . import ts_depth  # noqa

@@ -9,5 +9,6 @@ from .on_policy_runner import OnPolicyRunner  # noqa: I001
 from .distillation_runner import DistillationRunner
 from .dwaq_runner import DWAQRunner
 from .amp_runner import AMPRunner  # noqa: F401
+from .ts_depth_runner import TsDepthRunner
 
-__all__ = ["DistillationRunner", "DWAQRunner", "OnPolicyRunner", "AMPRunner"]
+__all__ = ["DistillationRunner", "DWAQRunner", "TsDepthRunner", "OnPolicyRunner", "AMPRunner"]

@@ -176,8 +176,19 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
         env = multi_agent_to_single_agent(env)
 
     # save resume path before creating a new log_dir
+    resume_path = None
     if agent_cfg.resume or agent_cfg.algorithm.class_name == "Distillation":
-        resume_path = get_checkpoint_path(log_root_path, agent_cfg.load_run, agent_cfg.load_checkpoint)
+        if getattr(args_cli, "checkpoint", None):
+            resume_path = os.path.abspath(args_cli.checkpoint)
+        else:
+            resume_path = get_checkpoint_path(log_root_path, agent_cfg.load_run, agent_cfg.load_checkpoint)
+
+    if getattr(agent_cfg, "class_name", None) == "TsDepthRunner":
+        algo = agent_cfg.algorithm
+        if getattr(algo, "distillation", False) and resume_path is not None:
+            tcp = getattr(algo, "teacher_checkpoint_path", "") or ""
+            if not str(tcp).strip():
+                algo.teacher_checkpoint_path = str(resume_path)
 
     # wrap for video recording
     if args_cli.video:
@@ -205,6 +216,9 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     elif agent_cfg.class_name == "DWAQRunner":
         from rsl_rl.runners import DWAQRunner
         runner = DWAQRunner(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
+    elif agent_cfg.class_name == "TsDepthRunner":
+        from rsl_rl.runners import TsDepthRunner
+        runner = TsDepthRunner(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
     elif agent_cfg.class_name == "DistillationRunner":
         runner = DistillationRunner(env, agent_cfg.to_dict(), log_dir=log_dir, device=agent_cfg.device)
     else:
