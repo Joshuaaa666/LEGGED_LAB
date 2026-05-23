@@ -17,5 +17,5 @@ def force_level(
     episode_sums = env.reward_manager._episode_sums[reward_term_name]
     reward_term_cfg = env.reward_manager.get_term_cfg(reward_term_name)
     if torch.mean(episode_sums[env_ids]) / env.max_episode_length_s > 0.6 * reward_term_cfg.weight:
-        force_command._command[env_ids, 0] = (force_command._command[env_ids, 0] - 1.0).clamp(min=0.0)
+        force_command._command[env_ids, 0] = (force_command._command[env_ids, 0] - 10.0).clamp(min=0.0)
     return torch.mean(torch.squeeze(force_command.command))
