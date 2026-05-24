@@ -50,7 +50,7 @@ class G1RslRlOnPolicyRunnerAmpCfg(RslRlOnPolicyRunnerCfg):
                 hidden_dims=[1024, 512],
                 activation="lrelu",
                 style_reward_scale=50.0,
-                task_style_lerp=0.3,
+                task_style_lerp=0.5,
             ),
             loss_type="LSGAN",
         ),

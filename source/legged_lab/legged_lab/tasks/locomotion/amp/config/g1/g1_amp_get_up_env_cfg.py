@@ -34,7 +34,7 @@ BASE_HEIGHT_TARGET = 0.75
 @configclass
 class CommandsCfg:
     force_command = mdp.ForceCommandCfg(
-        force=250.0,
+        force=200.0,
         resampling_time_range=[100.0, 100.0],
     )
 
